@@ -7,6 +7,8 @@ export async function seed() {
     const db = await connectToDatabase();
     const collection = db.collection("auctionItems");
 
+    // clear existing data and insert sample data
+    await collection.deleteMany({});
     await collection.insertMany(sampleData);
 
     console.log(chalk.green("Database seeded successfully!"));
