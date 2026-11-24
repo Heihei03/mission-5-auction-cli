@@ -13,3 +13,5 @@ program
   .command("delete")
   .description("Delete all data from the database")
   .action(deleteData);
+
+program.parse();

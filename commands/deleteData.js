@@ -1,9 +1,20 @@
-import Conf from "conf";
 import chalk from "chalk";
+import { connectToDatabase, closeDatabase } from "../utils/database.js";
 
-const conf = new Conf();
+export async function deleteData() {
+  try {
+    const db = await connectToDatabase();
+    const collection = db.collection("auctionItems");
 
-export default function deleteData() {
-  conf.set("auctionItems", []);
-  console.log(chalk.red("All data deleted from the database."));
+    await collection.deleteMany({});
+
+    console.log(chalk.red("All data deleted from the database."));
+  } catch (error) {
+    console.error(
+      chalk.red("Failed to delete data from database:"),
+      error.message,
+    );
+  } finally {
+    await closeDatabase();
+  }
 }
