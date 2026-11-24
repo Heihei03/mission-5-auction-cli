@@ -1,10 +1,18 @@
-import Conf from "conf";
 import chalk from "chalk";
 import sampleData from "../data/sampleData.js";
+import { connectToDatabase, closeDatabase } from "../utils/database.js";
 
-const conf = new Conf();
+export async function seed() {
+  try {
+    const db = await connectToDatabase();
+    const collection = db.collection("auctionItems");
 
-export default function seed() {
-  conf.set("auctionItems", sampleData);
-  console.log(chalk.green("Database seeded with initial data."));
+    await collection.insertMany(sampleData);
+
+    console.log(chalk.green("Database seeded successfully!"));
+  } catch (error) {
+    console.error(chalk.red("Failed to seed database:"), error.message);
+  } finally {
+    await closeDatabase();
+  }
 }
