@@ -49,11 +49,52 @@ const auctionItems = [
     reserve_price: 130,
   },
   {
+    title: "Vintage Polaroid Camera",
+    description:
+      "Retro instant film camera with a classic design and original carrying case.",
+    start_price: 50,
+    reserve_price: 90,
+  },
+  {
+    title: "Canon 35mm Film Camera",
+    description:
+      "Manual 35mm film camera suitable for photography enthusiasts.",
+    start_price: 120,
+    reserve_price: 200,
+  },
+  {
+    title: "Wireless Gaming Headset",
+    description: "Surround sound gaming headset with a detachable microphone.",
+    start_price: 70,
+    reserve_price: 110,
+  },
+  {
+    title: "Wired Gaming Headset",
+    description:
+      "Over-ear gaming headphones with a noise-cancelling microphone.",
+    start_price: 40,
+    reserve_price: 75,
+  },
+  {
     title: "Collectable Wristwatch",
     description:
       "A classic stainless steel wristwatch with a minimalist design and quartz movement. In good working condition.",
     start_price: 40,
     reserve_price: 90,
+  },
+  {
+    title: "Wireless Mechanical Keyboard",
+    description:
+      "Compact mechanical keyboard with brown switches and wireless connectivity.",
+    start_price: 90,
+    reserve_price: 140,
+  },
+  {
+    title: "Compact Gaming Keyboard",
+    description:
+      "Tenkeyless gaming keyboard with RGB lighting and mechanical switches.",
+    start_price: 60,
+    reserve_price: 100,
   },
 ];
 
